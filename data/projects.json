@@ -1,0 +1,14 @@
+[
+    {
+        "title": "MUN Delegation Management System",
+        "tech": ["Java", "Spring Boot", "Thymeleaf", "H2"],
+        "link": "https://github.com/harshad-codes/MUN-Delegation-Management",
+        "desc": "A web-based system for managing MUN delegations and related activities."
+    },
+    {
+        "title": "Career Compass",
+        "tech": ["React", "TypeScript", "Vite", "Tailwind CSS"],
+        "link": "https://chic-youtiao-871ad0.netlify.app/",
+        "desc": "A career guidance platform designed to help students explore career opportunities."
+    }
+]
