@@ -270,9 +270,6 @@ p {
 }
 
 .hero img {
-    /* Temporarily hidden until assets/profile.jpg is added.
-       Remove the line below to display the profile photo again. */
-    display: none;
     width: 164px;
     height: 164px;
     flex-shrink: 0;
