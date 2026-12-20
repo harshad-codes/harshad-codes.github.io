@@ -14,6 +14,19 @@ Each entry preserves its original experiment completion date and links back to t
 in the <a href="https://github.com/harshad-codes/full-stack-technologies" target="_blank" rel="noopener noreferrer">academic repository</a>.
 </p>
 </div>
+</section>
+
+<section class="journal-index" markdown="1">
+
+## Journal Index
+
+- [Experiment 2B - Installation Procedure](2B-Installation-Procedure.md) &mdash; 14 December 2026
+- [Experiment 2A - Frameworks of Development Tools](2A-Frameworks-of-Development-Tools.md) &mdash; 14 December 2026
+- [Experiment 1 - Full Stack Tools and Techniques](1-Full-Stack-Tools-and-Techniques.md) &mdash; 07 December 2026
+
+</section>
+
+<section class="journal-listing-section">
 {% assign date_groups = site.pages | where_exp: "entry", "entry.experiment != nil" | group_by: "date" | sort: "name" | reverse %}
 <div class="journal-grid">
 {% for group in date_groups %}
@@ -39,14 +52,4 @@ in the <a href="https://github.com/harshad-codes/full-stack-technologies" target
 {% endfor %}
 {% endfor %}
 </div>
-</section>
-
-<section class="journal-index" markdown="1">
-
-## Journal Index
-
-- [Experiment 2B - Installation Procedure](2B-Installation-Procedure.md) &mdash; 14 December 2026
-- [Experiment 2A - Frameworks of Development Tools](2A-Frameworks-of-Development-Tools.md) &mdash; 14 December 2026
-- [Experiment 1 - Full Stack Tools and Techniques](1-Full-Stack-Tools-and-Techniques.md) &mdash; 07 December 2026
-
 </section>
