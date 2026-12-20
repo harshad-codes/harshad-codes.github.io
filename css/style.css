@@ -196,7 +196,9 @@ h3 {
     position: sticky;
     top: 0;
     z-index: 100;
-    background-color: var(--bg);
+    background-color: rgba(35, 32, 25, 0.85); /* var(--bg-alt) #232019 at 85% opacity */
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--rule);
 }
 
@@ -325,6 +327,11 @@ h3 {
    -------------------------------------------------------------------------- */
 .hero {
     background-color: var(--bg);
+    background-image: radial-gradient(
+        circle at 75% 48%,
+        rgba(232, 200, 114, 0.08) 0%,
+        transparent 55%
+    );
     color: var(--text);
     padding: 3.5rem 0 3.75rem;
 }
@@ -387,8 +394,8 @@ h3 {
 /* Fixed one-line height with no underline so content below never shifts */
 .hero-subtitle {
     font-family: var(--font-mono);
-    font-size: clamp(1rem, 1.6vw, 1.18rem);
-    font-weight: 400;
+    font-size: clamp(1.02rem, 1.8vw, 1.3rem);
+    font-weight: 500;
     line-height: 1.5;
     letter-spacing: 0.01em;
     color: var(--accent);
@@ -452,7 +459,13 @@ h3 {
 
 .hero-socials a:hover {
     color: var(--accent);
-    transform: translateY(-1px);
+    transform: translateY(-2px);
+}
+
+.hero .btn:focus-visible,
+.hero-socials a:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
 }
 
 /* Rectangular Portrait Frame with Architectural Offset Mat */
@@ -488,20 +501,21 @@ h3 {
     width: 100%;
     aspect-ratio: 4 / 5;
     object-fit: cover;
-    object-position: center 20%;
+    object-position: center center;
     border: 1px solid var(--rule-strong);
     border-radius: var(--radius-sharp);
     background-color: var(--bg-alt);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
 }
 
 .portrait-caption {
     margin-top: 1.55rem;
     font-family: var(--font-mono);
-    font-size: 0.74rem;
-    font-weight: 400;
+    font-size: 0.78rem;
+    font-weight: 500;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: var(--muted);
+    color: rgba(243, 237, 224, 0.8);
     text-align: right;
 }
 

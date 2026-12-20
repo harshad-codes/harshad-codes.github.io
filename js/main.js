@@ -11,7 +11,7 @@ async function loadProjects() {
                 <p>${p.desc}</p>
                 <small>${p.tech.join(" | ")}</small>
                 <br>
-                <a href="${p.link}" target="_blank">View Project</a>
+                <a href="${p.link}" target="_blank" rel="noopener noreferrer">View Project</a>
             </article>
         `).join("");
 
