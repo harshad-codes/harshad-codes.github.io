@@ -8,10 +8,10 @@
 </head>
 <body>
 
-    <header>
-        <nav>
-            <strong>Harshad</strong>
-            <div>
+    <header class="site-header">
+        <nav class="navbar" aria-label="Primary navigation">
+            <strong class="nav-brand">Harshad</strong>
+            <div class="nav-links">
                 <a href="#about">About</a>
                 <a href="#skills">Skills</a>
                 <a href="#projects">Projects</a>
@@ -23,66 +23,78 @@
 
     <main class="container">
 
-        <section id="about">
+        <section id="about" class="hero">
             <img src="assets/profile.jpg" alt="Harshad's profile picture" width="150">
-            <h1>Hi, I'm Harshad!</h1>
-            <h3>Computer Science Engineering Student</h3>
-            <p>
-                I'm a CSE student at MIT, Anna University, Chennai,
-                passionate about software development and technology.
-                I'm currently exploring full stack development,
-                problem solving and building practical projects.
-            </p>
+            <div class="hero-content">
+                <h1>Hi, I'm Harshad!</h1>
+                <h3>Computer Science Engineering Student</h3>
+                <p>
+                    I'm a CSE student at MIT, Anna University, Chennai,
+                    passionate about software development and technology.
+                    I'm currently exploring full stack development,
+                    problem solving and building practical projects.
+                </p>
+            </div>
         </section>
 
         <section id="skills">
             <h2>Technical Skills</h2>
 
-            <h3>Programming Languages</h3>
-            <ul>
-                <li>Java</li>
-                <li>C</li>
-                <li>Python</li>
-                <li>JavaScript</li>
-            </ul>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <h3>Programming Languages</h3>
+                    <ul class="skill-list">
+                        <li>Java</li>
+                        <li>C</li>
+                        <li>Python</li>
+                        <li>JavaScript</li>
+                    </ul>
+                </div>
 
-            <h3>Web Technologies</h3>
-            <ul>
-                <li>HTML</li>
-                <li>CSS</li>
-                <li>React</li>
-                <li>Angular</li>
-                <li>Node.js</li>
-                <li>Express.js</li>
-            </ul>
+                <div class="skill-card">
+                    <h3>Web Technologies</h3>
+                    <ul class="skill-list">
+                        <li>HTML</li>
+                        <li>CSS</li>
+                        <li>React</li>
+                        <li>Angular</li>
+                        <li>Node.js</li>
+                        <li>Express.js</li>
+                    </ul>
+                </div>
 
-            <h3>Database</h3>
-            <ul>
-                <li>MongoDB</li>
-                <li>MySQL</li>
-            </ul>
+                <div class="skill-card">
+                    <h3>Database</h3>
+                    <ul class="skill-list">
+                        <li>MongoDB</li>
+                        <li>MySQL</li>
+                    </ul>
+                </div>
+            </div>
         </section>       
 
         <section id="education">
             <h2>Education</h2>
 
-            <table>
-                <thead>
-                    <tr>
-                        <th>Qualification</th>
-                        <th>Institution</th>
-                        <th>Status</th>
-                    </tr>
-                </thead>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Qualification</th>
+                            <th>Institution</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
 
-                <tbody>
-                    <tr>
-                        <td>B.E. Computer Science and Engineering</td>
-                        <td>MIT, Anna University, Chennai</td>
-                        <td>2nd Year – 4th Semester</td>
-                    </tr>
-                </tbody>
-            </table>
+                    <tbody>
+                        <tr>
+                            <td>B.E. Computer Science and Engineering</td>
+                            <td>MIT, Anna University, Chennai</td>
+                            <td>2nd Year – 4th Semester</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
         </section>
 
         <section id="projects">
@@ -93,23 +105,29 @@
         <section id="contact">
             <h2>Contact Me</h2>
 
-            <form>
-                <label for="name">Name:</label>
-                <input type="text" id="name" name="name" required minlength="3">
+            <form class="contact-form">
+                <div class="form-group">
+                    <label for="name">Name:</label>
+                    <input type="text" id="name" name="name" required minlength="3">
+                </div>
 
-                <label for="email">Email:</label>
-                <input type="email" id="email" name="email" required>
+                <div class="form-group">
+                    <label for="email">Email:</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
 
-                <label for="message">Message:</label>
-                <textarea id="message" name="message" rows="5" required minlength="10"></textarea>
+                <div class="form-group">
+                    <label for="message">Message:</label>
+                    <textarea id="message" name="message" rows="5" required minlength="10"></textarea>
+                </div>
 
-                <button type="submit">Send Message</button>
+                <button type="submit" class="btn-primary">Send Message</button>
             </form>
         </section>
 
     </main>
 
-    <footer>
+    <footer class="site-footer">
         <p>Built with HTML, CSS and JavaScript.</p>
     </footer>
 

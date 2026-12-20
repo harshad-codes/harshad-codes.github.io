@@ -1,11 +1,77 @@
+/* ==========================================================================
+   Portfolio Stylesheet — P3: Styling and Responsive Design with CSS
+   Organised into logical sections using CSS custom properties, Flexbox,
+   CSS Grid, accessible focus states, and responsive media queries.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Design Tokens (CSS Custom Properties)
+   -------------------------------------------------------------------------- */
 :root {
-    --primary: #1F4E79;
-    --background: #f7f9fc;
-    --text: #263238;
-    --card: #ffffff;
+    /* Surfaces & Backgrounds */
+    --bg-page: #0b1120;
+    --bg-surface: #111827;
+    --bg-surface-hover: #172033;
+    --bg-surface-alt: #0f172a;
+    --bg-header: rgba(11, 17, 32, 0.86);
+
+    /* Borders */
+    --border-subtle: rgba(148, 163, 184, 0.14);
+    --border-strong: rgba(148, 163, 184, 0.28);
+    --border-accent: rgba(96, 165, 250, 0.45);
+
+    /* Text (WCAG AA compliant on dark surfaces) */
+    --text-primary: #f1f5f9;
+    --text-secondary: #94a3b8;
+    --text-muted: #8a9bb2;
+
+    /* Accents (Subtle Engineering Blue) */
+    --accent: #60a5fa;
+    --accent-hover: #93c5fd;
+    --accent-solid: #2563eb;
+    --accent-solid-hover: #1d4ed8;
+    --accent-soft: rgba(96, 165, 250, 0.12);
+
+    /* Form Validation State */
+    --error: #f87171;
+    --error-soft: rgba(248, 113, 113, 0.12);
+
+    /* Typography */
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+        "Helvetica Neue", Arial, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+        "Liberation Mono", monospace;
+
+    /* Spacing Scale */
+    --space-xs: 0.5rem;
+    --space-sm: 0.75rem;
+    --space-md: 1rem;
+    --space-lg: 1.5rem;
+    --space-xl: 2rem;
+    --space-2xl: 3rem;
+    --space-3xl: 4.5rem;
+
+    /* Layout & Shape */
+    --container-max: 1040px;
+    --radius-sm: 6px;
+    --radius-lg: 14px;
+    --radius-full: 9999px;
+
+    /* Elevation */
+    --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.22);
+    --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.34);
+
+    /* Transitions */
+    --transition-fast: 180ms ease;
+    --transition-base: 260ms ease;
 }
 
-* {
+/* --------------------------------------------------------------------------
+   2. Reset & Base Styles
+   -------------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
@@ -13,116 +79,697 @@
 
 html {
     scroll-behavior: smooth;
+    color-scheme: dark;
 }
 
 body {
-    font-family: system-ui, sans-serif;
-    background: var(--background);
-    color: var(--text);
-    line-height: 1.6;
-}
-
-nav {
+    min-height: 100vh;
     display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 1rem 2rem;
-    background: var(--primary);
-    color: white;
+    flex-direction: column;
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.65;
+    color: var(--text-primary);
+    background-color: var(--bg-page);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
 }
 
-nav strong {
-    font-size: 1.4rem;
+img {
+    display: block;
+    max-width: 100%;
 }
 
-nav a {
-    color: white;
-    margin-left: 1.2rem;
+a {
+    color: var(--accent);
     text-decoration: none;
+    transition: color var(--transition-fast);
 }
 
-nav a:hover {
-    text-decoration: underline;
+a:hover {
+    color: var(--accent-hover);
 }
 
+/* Consistent keyboard focus indicator for accessibility */
+:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: var(--radius-sm);
+}
+
+/* --------------------------------------------------------------------------
+   3. Layout Container & Section Rhythm
+   -------------------------------------------------------------------------- */
 .container {
-    max-width: 1000px;
-    margin: auto;
-    padding: 2rem 1rem;
+    width: 100%;
+    max-width: var(--container-max);
+    margin: 0 auto;
+    padding: 0 var(--space-lg);
+    flex: 1;
 }
 
 section {
-    margin-bottom: 3rem;
+    padding: var(--space-3xl) 0;
+    border-bottom: 1px solid var(--border-subtle);
+    /* Keeps anchor navigation visible below the sticky header */
+    scroll-margin-top: 5rem;
 }
 
-#about {
-    text-align: center;
-    padding: 3rem 1rem;
+section:last-of-type {
+    border-bottom: none;
 }
 
-#about img {
-    width: 150px;
-    height: 150px;
-    object-fit: cover;
-    border-radius: 50%;
-    margin-bottom: 1rem;
-}
-
+/* Fluid typography for clean scaling across viewports */
 h1 {
-    font-size: 2.5rem;
-    margin-bottom: 0.5rem;
+    font-size: clamp(2rem, 4.2vw, 3rem);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+    color: var(--text-primary);
 }
 
 h2 {
-    margin-bottom: 1rem;
-    color: var(--primary);
+    position: relative;
+    font-size: clamp(1.5rem, 2.8vw, 1.95rem);
+    font-weight: 650;
+    line-height: 1.25;
+    letter-spacing: -0.015em;
+    color: var(--text-primary);
+    margin-bottom: var(--space-xl);
+    padding-bottom: var(--space-sm);
 }
 
+/* Subtle accent underline beneath section headings */
+h2::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 2.75rem;
+    height: 3px;
+    border-radius: var(--radius-full);
+    background-color: var(--accent);
+}
+
+h3 {
+    font-size: 1.15rem;
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--text-primary);
+}
+
+p {
+    color: var(--text-secondary);
+}
+
+/* --------------------------------------------------------------------------
+   4. Header & Flexbox Navigation
+   -------------------------------------------------------------------------- */
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background-color: var(--bg-header);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.navbar {
+    max-width: var(--container-max);
+    margin: 0 auto;
+    padding: var(--space-md) var(--space-lg);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-md);
+}
+
+.nav-brand {
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
+    white-space: nowrap;
+}
+
+.nav-brand::after {
+    content: ".";
+    color: var(--accent);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: var(--space-lg);
+    flex-wrap: wrap;
+}
+
+.nav-links a {
+    position: relative;
+    font-size: 0.94rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    padding: 0.25rem 0;
+    transition: color var(--transition-fast);
+}
+
+/* Animated underline on hover without shifting layout */
+.nav-links a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -2px;
+    width: 100%;
+    height: 2px;
+    background-color: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--transition-base);
+}
+
+.nav-links a:hover,
+.nav-links a:focus-visible {
+    color: var(--text-primary);
+}
+
+.nav-links a:hover::after,
+.nav-links a:focus-visible::after {
+    transform: scaleX(1);
+}
+
+/* --------------------------------------------------------------------------
+   5. Hero / About Section
+   -------------------------------------------------------------------------- */
+.hero {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2xl);
+    padding: 5.5rem 0 4.5rem;
+    animation: fadeUp 0.6s ease both;
+}
+
+.hero img {
+    /* Temporarily hidden until assets/profile.jpg is added.
+       Remove the line below to display the profile photo again. */
+    display: none;
+    width: 164px;
+    height: 164px;
+    flex-shrink: 0;
+    object-fit: cover;
+    border-radius: var(--radius-full);
+    background-color: var(--bg-surface);
+    border: 2px solid var(--border-strong);
+    box-shadow: 0 0 0 6px var(--accent-soft), var(--shadow-md);
+    transition: transform var(--transition-base), border-color var(--transition-base);
+}
+
+.hero img:hover {
+    transform: scale(1.03);
+    border-color: var(--accent);
+}
+
+.hero-content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+    max-width: 60ch;
+}
+
+.hero-content h3 {
+    font-family: var(--font-mono);
+    font-size: 0.98rem;
+    font-weight: 500;
+    color: var(--accent);
+    letter-spacing: 0.01em;
+}
+
+.hero-content p {
+    font-size: 1.05rem;
+    line-height: 1.75;
+    color: var(--text-secondary);
+    margin-top: var(--space-xs);
+}
+
+/* --------------------------------------------------------------------------
+   6. Technical Skills Section (CSS Grid + Pill Tags)
+   -------------------------------------------------------------------------- */
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+    gap: var(--space-lg);
+}
+
+.skill-card {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    padding: var(--space-lg);
+    box-shadow: var(--shadow-sm);
+    transition: transform var(--transition-base),
+        border-color var(--transition-base),
+        background-color var(--transition-base);
+}
+
+.skill-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--border-accent);
+    background-color: var(--bg-surface-hover);
+}
+
+.skill-card h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    padding-bottom: var(--space-sm);
+    margin-bottom: var(--space-md);
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.skill-list {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
+}
+
+.skill-list li {
+    font-family: var(--font-mono);
+    font-size: 0.84rem;
+    color: var(--text-primary);
+    background-color: var(--bg-surface-alt);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    padding: 0.38rem 0.72rem;
+    transition: border-color var(--transition-fast),
+        color var(--transition-fast),
+        background-color var(--transition-fast);
+}
+
+.skill-list li:hover {
+    border-color: var(--border-accent);
+    color: var(--accent-hover);
+    background-color: var(--accent-soft);
+}
+
+/* --------------------------------------------------------------------------
+   7. Education Section (Responsive Table)
+   -------------------------------------------------------------------------- */
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+thead {
+    background-color: var(--bg-surface-alt);
+}
+
+th,
+td {
+    padding: 1.05rem 1.35rem;
+    border-bottom: 1px solid var(--border-subtle);
+    vertical-align: top;
+}
+
+th {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    white-space: nowrap;
+}
+
+td {
+    font-size: 0.96rem;
+    color: var(--text-primary);
+}
+
+tbody tr {
+    transition: background-color var(--transition-fast);
+}
+
+tbody tr:hover {
+    background-color: var(--bg-surface-hover);
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* --------------------------------------------------------------------------
+   8. Projects Section (CSS Grid + Flex Column Cards)
+   -------------------------------------------------------------------------- */
 .projects {
     display: grid;
-    gap: 1rem;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+    gap: var(--space-lg);
 }
 
 .card {
-    background: var(--card);
-    padding: 1.5rem;
-    border-radius: 8px;
-    box-shadow: 0 2px 6px rgba(0,0,0,.08);
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    padding: var(--space-xl);
+    box-shadow: var(--shadow-sm);
+    transition: transform var(--transition-base),
+        border-color var(--transition-base),
+        background-color var(--transition-base),
+        box-shadow var(--transition-base);
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    border-color: var(--border-accent);
+    background-color: var(--bg-surface-hover);
+    box-shadow: var(--shadow-md);
 }
 
 .card h3 {
-    margin-bottom: 0.5rem;
+    font-size: 1.2rem;
+    color: var(--text-primary);
+    margin-bottom: var(--space-sm);
+}
+
+.card p {
+    font-size: 0.96rem;
+    line-height: 1.65;
+    color: var(--text-secondary);
+    flex-grow: 1;
+}
+
+.card small {
+    display: block;
+    margin-top: var(--space-lg);
+    padding-top: var(--space-md);
+    border-top: 1px solid var(--border-subtle);
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    line-height: 1.5;
+    color: var(--accent);
+}
+
+/* Hide the legacy <br> injected by main.js so Flexbox spacing controls alignment */
+.card br {
+    display: none;
 }
 
 .card a {
-    display: inline-block;
-    margin-top: 0.8rem;
-    color: var(--primary);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    align-self: flex-start;
+    margin-top: var(--space-md);
+    padding: 0.55rem 1.05rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--accent);
+    background-color: var(--accent-soft);
+    border: 1px solid var(--border-accent);
+    border-radius: var(--radius-sm);
+    transition: background-color var(--transition-fast),
+        color var(--transition-fast),
+        border-color var(--transition-fast),
+        transform var(--transition-fast);
 }
 
-#contact a {
-    color: var(--primary);
+.card a::after {
+    content: "\2192";
+    transition: transform var(--transition-fast);
 }
 
-footer {
+.card a:hover {
+    background-color: var(--accent-solid);
+    border-color: var(--accent-solid);
+    color: var(--text-primary);
+}
+
+.card a:hover::after {
+    transform: translateX(3px);
+}
+
+/* --------------------------------------------------------------------------
+   9. Contact Form Section
+   -------------------------------------------------------------------------- */
+.contact-form {
+    max-width: 620px;
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    padding: var(--space-xl);
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-lg);
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+}
+
+.contact-form label {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--text-primary);
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    font-family: inherit;
+    font-size: 0.96rem;
+    line-height: 1.5;
+    color: var(--text-primary);
+    background-color: var(--bg-surface-alt);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    padding: 0.75rem 0.95rem;
+    transition: border-color var(--transition-fast),
+        box-shadow var(--transition-fast),
+        background-color var(--transition-fast);
+}
+
+.contact-form textarea {
+    min-height: 130px;
+    resize: vertical;
+}
+
+.contact-form input:hover,
+.contact-form textarea:hover {
+    border-color: var(--text-muted);
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+/* Highlight invalid fields only after user interaction */
+.contact-form input:user-invalid,
+.contact-form textarea:user-invalid {
+    border-color: var(--error);
+    box-shadow: 0 0 0 3px var(--error-soft);
+}
+
+.btn-primary {
+    align-self: flex-start;
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    background-color: var(--accent-solid);
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+    padding: 0.78rem 1.6rem;
+    cursor: pointer;
+    transition: background-color var(--transition-fast),
+        transform var(--transition-fast),
+        box-shadow var(--transition-fast);
+}
+
+.btn-primary:hover {
+    background-color: var(--accent-solid-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(37, 99, 235, 0.28);
+}
+
+.btn-primary:active {
+    transform: translateY(0);
+}
+
+/* --------------------------------------------------------------------------
+   10. Footer
+   -------------------------------------------------------------------------- */
+.site-footer {
+    border-top: 1px solid var(--border-subtle);
+    background-color: var(--bg-surface-alt);
     text-align: center;
-    padding: 1.5rem;
-    background: #e9eef5;
-    color: #666;
+    padding: var(--space-xl) var(--space-lg);
 }
 
-@media (max-width: 600px) {
-    nav {
+.site-footer p {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+/* --------------------------------------------------------------------------
+   11. Subtle Animations
+   -------------------------------------------------------------------------- */
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* --------------------------------------------------------------------------
+   12. Responsive Media Queries
+   -------------------------------------------------------------------------- */
+
+/* Tablets & small laptops (<= 900px) */
+@media (max-width: 900px) {
+    .hero {
+        padding: 4.5rem 0 3.5rem;
+        gap: var(--space-xl);
+    }
+
+    .hero img {
+        width: 144px;
+        height: 144px;
+    }
+
+    section {
+        padding: 3.5rem 0;
+    }
+}
+
+/* Small tablets & large phones (<= 768px) */
+@media (max-width: 768px) {
+    .hero {
         flex-direction: column;
-        gap: 0.8rem;
+        text-align: center;
+        padding: 3.75rem 0 3rem;
+        gap: var(--space-lg);
     }
 
-    nav a {
-        margin: 0 0.4rem;
+    .hero-content {
+        align-items: center;
     }
 
-    h1 {
-        font-size: 2rem;
+    .contact-form {
+        max-width: 100%;
+    }
+}
+
+/* Mobile phones (<= 640px) */
+@media (max-width: 640px) {
+    .container {
+        padding: 0 var(--space-md);
+    }
+
+    .navbar {
+        flex-direction: column;
+        gap: var(--space-sm);
+        padding: 0.9rem var(--space-md);
+    }
+
+    .nav-links {
+        justify-content: center;
+        gap: var(--space-xs) var(--space-md);
+    }
+
+    .nav-links a {
+        font-size: 0.9rem;
+    }
+
+    section {
+        padding: var(--space-2xl) 0;
+        scroll-margin-top: 6.5rem;
+    }
+
+    .hero img {
+        width: 132px;
+        height: 132px;
+    }
+
+    /* Keeps table columns legible via horizontal scroll inside .table-wrapper */
+    table {
+        min-width: 520px;
+    }
+
+    th,
+    td {
+        padding: 0.85rem 1rem;
+    }
+
+    .card,
+    .skill-card,
+    .contact-form {
+        padding: var(--space-lg);
+    }
+
+    .btn-primary {
+        width: 100%;
+        text-align: center;
+    }
+}
+
+/* Compact mobile phones (<= 400px) */
+@media (max-width: 400px) {
+    .nav-links {
+        gap: var(--space-xs) var(--space-sm);
+    }
+
+    .nav-links a {
+        font-size: 0.85rem;
+    }
+
+    .hero-content p {
+        font-size: 0.98rem;
+    }
+
+    .card a {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   13. Reduced Motion Accessibility Preference
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms;
+        animation-iteration-count: 1;
+        transition-duration: 0.01ms;
     }
 }
