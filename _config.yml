@@ -1,0 +1,23 @@
+# GitHub Pages Jekyll Configuration
+title: "Harshadraam D | Portfolio & Learning Journal"
+description: "Personal portfolio and CS23403 Full Stack Technologies learning journal."
+url: "https://harshad-codes.github.io"
+baseurl: ""
+
+# Standard GitHub Pages Markdown processor
+markdown: kramdown
+kramdown:
+  input: GFM
+
+# Process Markdown files inside journal/ as standalone pages (not _posts)
+defaults:
+  - scope:
+      path: "journal"
+      type: "pages"
+    values:
+      layout: "journal"
+
+# Keep repository metadata files out of the published site
+exclude:
+  - README.md
+  - .gitignore

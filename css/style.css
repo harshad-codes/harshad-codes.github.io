@@ -1017,3 +1017,346 @@ tbody tr:last-child td {
         transition-duration: 0.01ms;
     }
 }
+
+/* --------------------------------------------------------------------------
+   14. Learning Journal Pages & Listing Styles
+   Reuses existing portfolio custom properties without altering homepage styles.
+   -------------------------------------------------------------------------- */
+.journal-container {
+    padding-top: var(--space-2xl);
+    padding-bottom: var(--space-3xl);
+}
+
+.journal-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.92rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    margin-bottom: var(--space-lg);
+    transition: color var(--transition-fast), transform var(--transition-fast);
+}
+
+.journal-back:hover {
+    color: var(--accent);
+    transform: translateX(-2px);
+}
+
+/* Active nav indicator on the Journal index */
+.nav-links a[aria-current="page"] {
+    color: var(--text-primary);
+}
+
+.nav-links a[aria-current="page"]::after {
+    transform: scaleX(1);
+}
+
+/* Listing page header & grid */
+.journal-listing-section {
+    padding: var(--space-md) 0 0;
+    border-bottom: none;
+}
+
+.journal-listing-header {
+    max-width: 68ch;
+    margin-bottom: var(--space-2xl);
+}
+
+.journal-listing-header h1 {
+    margin-bottom: var(--space-sm);
+}
+
+.journal-intro {
+    font-size: 1.04rem;
+    line-height: 1.75;
+    color: var(--text-secondary);
+}
+
+.journal-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+    gap: var(--space-lg);
+}
+
+.journal-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    padding: var(--space-xl);
+    box-shadow: var(--shadow-sm);
+    transition: transform var(--transition-base),
+        border-color var(--transition-base),
+        background-color var(--transition-base),
+        box-shadow var(--transition-base);
+}
+
+.journal-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--border-accent);
+    background-color: var(--bg-surface-hover);
+    box-shadow: var(--shadow-md);
+}
+
+.journal-meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-xs) var(--space-sm);
+    margin-bottom: var(--space-md);
+}
+
+.journal-exp-badge {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    color: var(--accent);
+    background-color: var(--accent-soft);
+    border: 1px solid var(--border-accent);
+    border-radius: var(--radius-full);
+    padding: 0.25rem 0.75rem;
+}
+
+.journal-date {
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    color: var(--text-muted);
+}
+
+.journal-card h2 {
+    font-size: 1.22rem;
+    line-height: 1.35;
+    margin-bottom: var(--space-sm);
+    padding-bottom: 0;
+}
+
+.journal-card h2::after {
+    display: none;
+}
+
+.journal-card h2 a {
+    color: var(--text-primary);
+}
+
+.journal-card h2 a:hover {
+    color: var(--accent);
+}
+
+.journal-card-desc {
+    font-size: 0.95rem;
+    line-height: 1.65;
+    color: var(--text-secondary);
+    margin-bottom: var(--space-md);
+    flex-grow: 1;
+}
+
+.journal-tags {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-bottom: var(--space-lg);
+}
+
+.journal-tags li {
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    color: var(--text-secondary);
+    background-color: var(--bg-surface-alt);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    padding: 0.22rem 0.55rem;
+}
+
+.journal-card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-sm) var(--space-md);
+    padding-top: var(--space-md);
+    border-top: 1px solid var(--border-subtle);
+}
+
+.journal-read-more {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.52rem 1rem;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    background-color: var(--accent-solid);
+    border-radius: var(--radius-sm);
+    transition: background-color var(--transition-fast),
+        transform var(--transition-fast);
+}
+
+.journal-read-more:hover {
+    color: var(--text-primary);
+    background-color: var(--accent-solid-hover);
+    transform: translateY(-2px);
+}
+
+.journal-commit-link {
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.journal-commit-link:hover {
+    color: var(--accent-hover);
+}
+
+/* Individual journal entry reading layout */
+.journal-article {
+    max-width: 78ch;
+    margin: 0 auto;
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    padding: var(--space-2xl);
+    box-shadow: var(--shadow-sm);
+}
+
+.journal-header {
+    padding-bottom: var(--space-lg);
+    margin-bottom: var(--space-xl);
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.journal-header h1 {
+    font-size: clamp(1.75rem, 3.4vw, 2.35rem);
+    margin-bottom: var(--space-md);
+}
+
+.journal-header .journal-tags {
+    margin-bottom: var(--space-md);
+}
+
+.journal-commit-row {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.35rem;
+}
+
+.journal-commit-note {
+    font-size: 0.85rem;
+    line-height: 1.55;
+    color: var(--text-muted);
+}
+
+/* Rendered Markdown prose inside .journal-body */
+.journal-body h2 {
+    font-size: 1.32rem;
+    margin-top: var(--space-xl);
+    margin-bottom: var(--space-sm);
+    padding-bottom: 0.45rem;
+    border-bottom: 1px solid var(--border-subtle);
+    color: var(--text-primary);
+}
+
+.journal-body h2:first-child {
+    margin-top: 0;
+}
+
+.journal-body h2::after {
+    display: none;
+}
+
+.journal-body p {
+    color: #cbd5e1;
+    margin-bottom: var(--space-md);
+}
+
+.journal-body ul,
+.journal-body ol {
+    margin: 0 0 var(--space-md) 1.35rem;
+    color: #cbd5e1;
+}
+
+.journal-body ul ul {
+    margin-top: 0.4rem;
+    margin-bottom: 0.25rem;
+}
+
+.journal-body li {
+    margin-bottom: 0.45rem;
+    line-height: 1.7;
+}
+
+.journal-body strong {
+    color: var(--text-primary);
+}
+
+.journal-body code {
+    font-family: var(--font-mono);
+    font-size: 0.88em;
+    color: var(--accent-hover);
+    background-color: var(--bg-surface-alt);
+    border: 1px solid var(--border-subtle);
+    border-radius: 4px;
+    padding: 0.1rem 0.35rem;
+}
+
+.journal-body pre {
+    overflow-x: auto;
+    background-color: var(--bg-surface-alt);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    padding: var(--space-md);
+    margin: var(--space-md) 0 var(--space-lg);
+}
+
+.journal-body pre code {
+    border: none;
+    background: none;
+    padding: 0;
+    color: var(--text-primary);
+    font-size: 0.86rem;
+    line-height: 1.6;
+}
+
+.journal-body a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.journal-entry-footer {
+    margin-top: var(--space-2xl);
+    padding-top: var(--space-lg);
+    border-top: 1px solid var(--border-subtle);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-md);
+}
+
+.journal-entry-footer .journal-back {
+    margin-bottom: 0;
+}
+
+@media (max-width: 640px) {
+    .journal-article,
+    .journal-card {
+        padding: var(--space-lg);
+    }
+
+    .journal-card-actions {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .journal-read-more {
+        width: 100%;
+        justify-content: center;
+    }
+}

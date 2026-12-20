@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ page.title }} | Harshadraam D</title>
+    <link rel="stylesheet" href="{{ '/css/style.css' | relative_url }}">
+</head>
+<body>
+
+    <header class="site-header">
+        <nav class="navbar" aria-label="Primary navigation">
+            <a href="{{ '/' | relative_url }}" class="nav-brand">Harshad</a>
+            <div class="nav-links">
+                <a href="{{ '/#about' | relative_url }}">About</a>
+                <a href="{{ '/#skills' | relative_url }}">Skills</a>
+                <a href="{{ '/#projects' | relative_url }}">Projects</a>
+                <a href="{{ '/journal/' | relative_url }}"{% if page.url == '/journal/' %} aria-current="page"{% endif %}>Journal</a>
+                <a href="{{ '/#contact' | relative_url }}">Contact</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container journal-container">
+        {% if page.experiment %}
+        <article class="journal-article">
+            <a href="{{ '/journal/' | relative_url }}" class="journal-back">&larr; Back to Learning Journal</a>
+
+            <header class="journal-header">
+                <div class="journal-meta-row">
+                    <span class="journal-exp-badge">Experiment {{ page.experiment }}</span>
+                    <time class="journal-date" datetime="{{ page.date | date: '%Y-%m-%d' }}">
+                        Completed: {{ page.date | date: "%d %B %Y" }}
+                    </time>
+                </div>
+
+                <h1>{{ page.title }}</h1>
+
+                {% if page.tags and page.tags.size > 0 %}
+                <ul class="journal-tags" aria-label="Tags">
+                    {% for tag in page.tags %}
+                    <li>{{ tag }}</li>
+                    {% endfor %}
+                </ul>
+                {% endif %}
+
+                {% if page.commit_url %}
+                <div class="journal-commit-row">
+                    <a href="{{ page.commit_url }}" class="journal-commit-link" target="_blank" rel="noopener noreferrer">
+                        View Original Commit &rarr;
+                    </a>
+                    {% if page.commit_note %}
+                    <p class="journal-commit-note">{{ page.commit_note }}</p>
+                    {% endif %}
+                </div>
+                {% endif %}
+            </header>
+
+            <div class="journal-body">
+                {{ content }}
+            </div>
+
+            <footer class="journal-entry-footer">
+                <a href="{{ '/journal/' | relative_url }}" class="journal-back">&larr; Back to Learning Journal</a>
+                {% if page.commit_url %}
+                <a href="{{ page.commit_url }}" class="journal-commit-link" target="_blank" rel="noopener noreferrer">
+                    View Original Commit &rarr;
+                </a>
+                {% endif %}
+            </footer>
+        </article>
+        {% else %}
+            {{ content }}
+        {% endif %}
+    </main>
+
+    <footer class="site-footer">
+        <p>Built with HTML, CSS, JavaScript and Jekyll on GitHub Pages.</p>
+    </footer>
+
+</body>
+</html>
