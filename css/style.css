@@ -1,73 +1,57 @@
 /* ==========================================================================
-   Portfolio Stylesheet — P3: Styling and Responsive Design with CSS
-   Organised into logical sections using CSS custom properties, Flexbox,
-   CSS Grid, accessible focus states, and responsive media queries.
+   Portfolio Stylesheet — Editorial Architectural Monograph
+   Core Colour Variables:
+     - --bg:     #2B2820 (deep warm charcoal-olive background)
+     - --text:   #F3EDE0 (warm cream primary ink)
+     - --accent: #E8C872 (warm brass-gold primary accent)
+     - --muted:  #A8B88A (soft sage labels & captions)
+   Typography: Fraunces (headings, 600), Inter (body, 400/500),
+               JetBrains Mono (UI labels, nav, buttons, meta, 400/500)
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
    1. Design Tokens (CSS Custom Properties)
    -------------------------------------------------------------------------- */
 :root {
-    /* Surfaces & Backgrounds */
-    --bg-page: #0b1120;
-    --bg-surface: #111827;
-    --bg-surface-hover: #172033;
-    --bg-surface-alt: #0f172a;
-    --bg-header: rgba(11, 17, 32, 0.86);
+    /* Core Palette */
+    --bg: #2B2820;
+    --text: #F3EDE0;
+    --accent: #E8C872;
+    --muted: #A8B88A;
 
-    /* Borders */
-    --border-subtle: rgba(148, 163, 184, 0.14);
-    --border-strong: rgba(148, 163, 184, 0.28);
-    --border-accent: rgba(96, 165, 250, 0.45);
-
-    /* Text (WCAG AA compliant on dark surfaces) */
-    --text-primary: #f1f5f9;
-    --text-secondary: #94a3b8;
-    --text-muted: #8a9bb2;
-
-    /* Accents (Subtle Engineering Blue) */
-    --accent: #60a5fa;
-    --accent-hover: #93c5fd;
-    --accent-solid: #2563eb;
-    --accent-solid-hover: #1d4ed8;
-    --accent-soft: rgba(96, 165, 250, 0.12);
-
-    /* Form Validation State */
-    --error: #f87171;
-    --error-soft: rgba(248, 113, 113, 0.12);
+    /* Tonal & Opacity Variations Derived from Core Palette */
+    --bg-alt: #232019;
+    --rule: rgba(243, 237, 224, 0.18);
+    --rule-strong: rgba(243, 237, 224, 0.42);
+    --accent-soft: rgba(232, 200, 114, 0.12);
+    --accent-glow: rgba(232, 200, 114, 0.55);
+    --accent-hover: rgba(232, 200, 114, 0.88);
+    --text-placeholder: rgba(243, 237, 224, 0.48);
 
     /* Typography */
-    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-        "Helvetica Neue", Arial, sans-serif;
-    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
-        "Liberation Mono", monospace;
+    --font-heading: "Fraunces", Georgia, "Iowan Old Style", "Times New Roman", serif;
+    --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
     /* Spacing Scale */
     --space-xs: 0.5rem;
     --space-sm: 0.75rem;
     --space-md: 1rem;
     --space-lg: 1.5rem;
-    --space-xl: 2rem;
-    --space-2xl: 3rem;
-    --space-3xl: 4.5rem;
+    --space-xl: 2.25rem;
+    --space-2xl: 3.5rem;
+    --space-3xl: 5.5rem;
 
-    /* Layout & Shape */
-    --container-max: 1040px;
-    --radius-sm: 6px;
-    --radius-lg: 14px;
-    --radius-full: 9999px;
-
-    /* Elevation */
-    --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.22);
-    --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.34);
+    /* Layout & Geometry */
+    --container-max: 1180px;
+    --radius-sharp: 2px;
 
     /* Transitions */
-    --transition-fast: 180ms ease;
-    --transition-base: 260ms ease;
+    --ease: 220ms ease;
 }
 
 /* --------------------------------------------------------------------------
-   2. Reset & Base Styles
+   2. Reset & Base Styles (No Italics Site-Wide)
    -------------------------------------------------------------------------- */
 *,
 *::before,
@@ -86,13 +70,18 @@ body {
     min-height: 100vh;
     display: flex;
     flex-direction: column;
-    font-family: var(--font-sans);
+    font-family: var(--font-body);
     font-size: 1rem;
-    line-height: 1.65;
-    color: var(--text-primary);
-    background-color: var(--bg-page);
+    font-weight: 400;
+    line-height: 1.68;
+    color: var(--text);
+    background-color: var(--bg);
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
+}
+
+main {
+    flex: 1;
 }
 
 img {
@@ -100,167 +89,28 @@ img {
     max-width: 100%;
 }
 
+/* Remove italic styling site-wide */
+em,
+i {
+    font-style: normal;
+}
+
 a {
     color: var(--accent);
     text-decoration: none;
-    transition: color var(--transition-fast);
+    transition: color var(--ease);
 }
 
 a:hover {
-    color: var(--accent-hover);
+    color: var(--text);
 }
 
-/* Consistent keyboard focus indicator for accessibility */
 :focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 3px;
-    border-radius: var(--radius-sm);
 }
 
-/* --------------------------------------------------------------------------
-   3. Layout Container & Section Rhythm
-   -------------------------------------------------------------------------- */
-.container {
-    width: 100%;
-    max-width: var(--container-max);
-    margin: 0 auto;
-    padding: 0 var(--space-lg);
-    flex: 1;
-}
-
-section {
-    padding: var(--space-3xl) 0;
-    border-bottom: 1px solid var(--border-subtle);
-    /* Keeps anchor navigation visible below the sticky header */
-    scroll-margin-top: 5rem;
-}
-
-section:last-of-type {
-    border-bottom: none;
-}
-
-/* Fluid typography for clean scaling across viewports */
-h1 {
-    font-size: clamp(2rem, 4.2vw, 3rem);
-    font-weight: 700;
-    line-height: 1.15;
-    letter-spacing: -0.025em;
-    color: var(--text-primary);
-}
-
-h2 {
-    position: relative;
-    font-size: clamp(1.5rem, 2.8vw, 1.95rem);
-    font-weight: 650;
-    line-height: 1.25;
-    letter-spacing: -0.015em;
-    color: var(--text-primary);
-    margin-bottom: var(--space-xl);
-    padding-bottom: var(--space-sm);
-}
-
-/* Subtle accent underline beneath section headings */
-h2::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    bottom: 0;
-    width: 2.75rem;
-    height: 3px;
-    border-radius: var(--radius-full);
-    background-color: var(--accent);
-}
-
-h3 {
-    font-size: 1.15rem;
-    font-weight: 600;
-    line-height: 1.35;
-    color: var(--text-primary);
-}
-
-p {
-    color: var(--text-secondary);
-}
-
-/* --------------------------------------------------------------------------
-   4. Header & Flexbox Navigation
-   -------------------------------------------------------------------------- */
-.site-header {
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    background-color: var(--bg-header);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--border-subtle);
-}
-
-.navbar {
-    max-width: var(--container-max);
-    margin: 0 auto;
-    padding: var(--space-md) var(--space-lg);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: var(--space-md);
-}
-
-.nav-brand {
-    font-size: 1.25rem;
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    color: var(--text-primary);
-    white-space: nowrap;
-}
-
-.nav-brand::after {
-    content: ".";
-    color: var(--accent);
-}
-
-.nav-links {
-    display: flex;
-    align-items: center;
-    gap: var(--space-lg);
-    flex-wrap: wrap;
-}
-
-.nav-links a {
-    position: relative;
-    font-size: 0.94rem;
-    font-weight: 500;
-    color: var(--text-secondary);
-    padding: 0.25rem 0;
-    transition: color var(--transition-fast);
-}
-
-/* Animated underline on hover without shifting layout */
-.nav-links a::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    bottom: -2px;
-    width: 100%;
-    height: 2px;
-    background-color: var(--accent);
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform var(--transition-base);
-}
-
-.nav-links a:hover,
-.nav-links a:focus-visible {
-    color: var(--text-primary);
-}
-
-.nav-links a:hover::after,
-.nav-links a:focus-visible::after {
-    transform: scaleX(1);
-}
-
-/* --------------------------------------------------------------------------
-   5. Hero Section (Profile, Status Badge, Typing Subtitle, CTAs & Socials)
-   -------------------------------------------------------------------------- */
+/* Visually hidden helper for screen readers */
 .sr-only {
     position: absolute;
     width: 1px;
@@ -273,225 +123,783 @@ p {
     border: 0;
 }
 
-.hero {
-    padding: 5.5rem 0 4.5rem;
+/* --------------------------------------------------------------------------
+   3. Full-Width Tonal Bands & Editorial Section Headers
+   -------------------------------------------------------------------------- */
+.band {
+    width: 100%;
+    padding: var(--space-3xl) 0;
+    scroll-margin-top: 4.5rem;
 }
 
-.hero-inner {
-    max-width: 1100px;
+.band-bone {
+    background-color: var(--bg);
+    color: var(--text);
+    border-bottom: 1px solid var(--rule);
+}
+
+.band-dark {
+    background-color: var(--bg-alt);
+    color: var(--text);
+    border-bottom: 1px solid var(--rule);
+}
+
+.section-inner {
+    width: 100%;
+    max-width: var(--container-max);
     margin: 0 auto;
-    padding: 0 var(--space-md);
+    padding: 0 var(--space-xl);
+}
+
+.section-header {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-md);
+    margin-bottom: var(--space-2xl);
+}
+
+.section-index {
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+}
+
+h1,
+h2 {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    color: var(--text);
+    font-style: normal;
+}
+
+h2 {
+    font-size: clamp(2rem, 3.6vw, 2.75rem);
+}
+
+h3 {
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+/* --------------------------------------------------------------------------
+   4. Navigation
+   -------------------------------------------------------------------------- */
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background-color: var(--bg);
+    border-bottom: 1px solid var(--rule);
+}
+
+.navbar {
+    max-width: var(--container-max);
+    margin: 0 auto;
+    padding: 1.15rem var(--space-xl);
     display: flex;
     align-items: center;
+    justify-content: space-between;
+    gap: var(--space-lg);
+}
+
+.nav-brand {
+    font-family: var(--font-heading);
+    font-size: 1.28rem;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    color: var(--text);
+    white-space: nowrap;
+}
+
+.nav-brand:hover {
+    color: var(--accent);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 1.75rem;
+    flex-wrap: wrap;
+}
+
+.nav-links a {
+    position: relative;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    font-weight: 400;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text);
+    padding: 0.2rem 0;
+}
+
+/* Thin accent underline on hover / active page */
+.nav-links a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -3px;
+    width: 100%;
+    height: 1.5px;
+    background-color: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--ease);
+}
+
+.nav-links a:hover,
+.nav-links a[aria-current="page"] {
+    color: var(--accent);
+}
+
+.nav-links a:hover::after,
+.nav-links a:focus-visible::after,
+.nav-links a[aria-current="page"]::after {
+    transform: scaleX(1);
+}
+
+/* --------------------------------------------------------------------------
+   5. Shared Sharp-Edged Buttons
+   -------------------------------------------------------------------------- */
+.btn {
+    display: inline-flex;
+    align-items: center;
     justify-content: center;
-    gap: 3.25rem;
+    padding: 0.85rem 1.75rem;
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    border: 1px solid var(--text);
+    border-radius: var(--radius-sharp);
+    cursor: pointer;
+    transition: background-color var(--ease),
+        border-color var(--ease),
+        color var(--ease),
+        transform var(--ease);
 }
 
-.hero-photo {
-    width: 184px;
-    height: 184px;
-    flex-shrink: 0;
-    object-fit: cover;
-    border-radius: var(--radius-full);
-    background-color: var(--bg-surface);
-    border: 2px solid var(--border-accent);
-    box-shadow: 0 0 0 5px var(--accent-soft),
-        0 0 32px rgba(96, 165, 250, 0.22),
-        var(--shadow-md);
-    transition: transform var(--transition-base),
-        border-color var(--transition-base),
-        box-shadow var(--transition-base);
-    animation: fadeUp 0.55s ease 0.05s both;
+.btn:hover {
+    transform: translateY(-2px);
 }
 
-.hero-photo:hover {
-    transform: scale(1.04);
+.btn:active {
+    transform: translateY(0);
+}
+
+.btn-solid {
+    background-color: var(--accent);
     border-color: var(--accent);
-    box-shadow: 0 0 0 6px var(--accent-soft),
-        0 0 42px rgba(96, 165, 250, 0.36),
-        var(--shadow-md);
+    color: var(--bg);
+}
+
+.btn-solid:hover {
+    background-color: var(--accent-hover);
+    border-color: var(--accent-hover);
+    color: var(--bg);
+}
+
+.btn-outline {
+    background-color: transparent;
+    border-color: var(--text);
+    color: var(--text);
+}
+
+.btn-outline:hover {
+    background-color: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+/* --------------------------------------------------------------------------
+   6. Hero Section (Asymmetric Editorial Split)
+   -------------------------------------------------------------------------- */
+.hero {
+    background-color: var(--bg);
+    color: var(--text);
+    padding: 3.5rem 0 3.75rem;
+}
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(260px, 0.85fr);
+    align-items: center;
+    gap: 4rem;
 }
 
 .hero-content {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 0.9rem;
+    gap: 1rem;
     min-width: 0;
 }
 
-/* Pulsing availability status badge */
-.hero-badge {
+.hero-status {
     display: inline-flex;
     align-items: center;
-    gap: 0.5rem;
-    padding: 0.32rem 0.85rem;
-    font-size: 0.82rem;
+    gap: 0.65rem;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
     font-weight: 500;
-    color: #86efac;
-    background-color: rgba(34, 197, 94, 0.09);
-    border: 1px solid rgba(34, 197, 94, 0.3);
-    border-radius: var(--radius-full);
-    animation: fadeUp 0.5s ease 0.08s both;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    animation: editorialReveal 0.55s ease 0.05s both;
 }
 
 .status-dot {
     width: 8px;
     height: 8px;
-    border-radius: var(--radius-full);
-    background-color: #22c55e;
-    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.55);
-    animation: pulseDot 2s ease-in-out infinite;
+    border-radius: 50%;
+    background-color: var(--accent);
+    box-shadow: 0 0 0 0 var(--accent-glow);
+    animation: statusPulse 2.2s ease-in-out infinite;
 }
 
 .hero h1 {
-    font-size: clamp(1.95rem, 4.1vw, 2.9rem);
-    line-height: 1.15;
+    font-family: var(--font-heading);
+    font-size: clamp(2.55rem, 5vw, 4.15rem);
+    font-weight: 600;
+    line-height: 1.06;
     letter-spacing: -0.025em;
-    animation: fadeUp 0.5s ease 0.16s both;
+    color: var(--text);
+    font-style: normal;
+    animation: editorialReveal 0.55s ease 0.12s both;
 }
 
 .hero-name {
     color: var(--accent);
-    white-space: nowrap;
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-style: normal;
 }
 
-.hero-wave {
-    display: inline-block;
-}
-
-/* Typing effect subtitle */
+/* Fixed one-line height with no underline so content below never shifts */
 .hero-subtitle {
     font-family: var(--font-mono);
-    font-size: clamp(0.95rem, 1.8vw, 1.12rem);
-    font-weight: 500;
-    color: var(--accent);
+    font-size: clamp(1rem, 1.6vw, 1.18rem);
+    font-weight: 400;
+    line-height: 1.5;
     letter-spacing: 0.01em;
-    min-height: 1.65em;
+    color: var(--accent);
+    min-height: 1.5em;
+    margin-top: -0.35rem;
     display: inline-flex;
     align-items: center;
-    animation: fadeUp 0.5s ease 0.24s both;
+    animation: editorialReveal 0.55s ease 0.18s both;
 }
 
 .typing-cursor {
     display: inline-block;
-    width: 2px;
-    height: 1.15em;
-    margin-left: 3px;
+    width: 1.5px;
+    height: 1.1em;
+    margin-left: 4px;
     background-color: var(--accent);
-    animation: blinkCursor 0.85s steps(1, end) infinite;
+    animation: blinkCursor 0.9s steps(1, end) infinite;
 }
 
-/* Higher-contrast intro paragraph capped at ~60ch */
 .hero-description {
-    font-size: 1.04rem;
-    line-height: 1.75;
-    color: #cbd5e1;
-    max-width: 60ch;
-    animation: fadeUp 0.5s ease 0.32s both;
+    font-family: var(--font-body);
+    font-size: 1.02rem;
+    font-weight: 400;
+    line-height: 1.72;
+    color: var(--text);
+    max-width: 54ch;
+    animation: editorialReveal 0.55s ease 0.24s both;
 }
 
-/* CTA Buttons */
 .hero-actions {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.85rem;
+    gap: 0.9rem;
     margin-top: 0.35rem;
-    animation: fadeUp 0.5s ease 0.4s both;
+    animation: editorialReveal 0.55s ease 0.3s both;
 }
 
-.hero-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 0.72rem 1.45rem;
-    font-size: 0.94rem;
-    font-weight: 600;
-    border-radius: var(--radius-sm);
-    border: 1px solid transparent;
-    transition: transform var(--transition-fast),
-        background-color var(--transition-fast),
-        border-color var(--transition-fast),
-        color var(--transition-fast),
-        box-shadow var(--transition-fast);
-}
-
-.hero-btn:hover {
-    transform: translateY(-2px);
-}
-
-.hero-btn:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 3px;
-}
-
-.hero-btn-primary {
-    color: var(--text-primary);
-    background-color: var(--accent-solid);
-}
-
-.hero-btn-primary:hover {
-    color: var(--text-primary);
-    background-color: var(--accent-solid-hover);
-    box-shadow: 0 6px 20px rgba(37, 99, 235, 0.32);
-}
-
-.hero-btn-outline {
-    color: var(--accent);
-    background-color: transparent;
-    border-color: var(--border-accent);
-}
-
-.hero-btn-outline:hover {
-    color: var(--accent-hover);
-    background-color: var(--accent-soft);
-    border-color: var(--accent);
-}
-
-/* Social icon links */
 .hero-socials {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 1rem;
-    margin-top: 0.3rem;
-    animation: fadeUp 0.5s ease 0.48s both;
+    gap: 1.4rem;
+    margin-top: 0.4rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--rule);
+    animation: editorialReveal 0.55s ease 0.36s both;
 }
 
 .hero-socials a {
     display: inline-flex;
     align-items: center;
-    justify-content: center;
-    width: 38px;
-    height: 38px;
-    color: var(--text-secondary);
-    background-color: var(--bg-surface);
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-sm);
-    transition: color var(--transition-fast),
-        border-color var(--transition-fast),
-        background-color var(--transition-fast),
-        transform var(--transition-fast);
+    gap: 0.45rem;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 400;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--text);
+    transition: color var(--ease), transform var(--ease);
 }
 
 .hero-socials a:hover {
     color: var(--accent);
-    border-color: var(--border-accent);
+    transform: translateY(-1px);
+}
+
+/* Rectangular Portrait Frame with Architectural Offset Mat */
+.hero-portrait {
+    justify-self: end;
+    width: 100%;
+    max-width: 340px;
+    animation: editorialReveal 0.65s ease 0.16s both;
+}
+
+.portrait-frame {
+    position: relative;
+}
+
+.portrait-frame::before {
+    content: "";
+    position: absolute;
+    inset: 14px -14px -14px 14px;
+    border: 1px solid var(--accent);
     background-color: var(--accent-soft);
-    transform: translateY(-2px);
+    z-index: 0;
+    pointer-events: none;
+    transition: transform var(--ease);
 }
 
-.hero-socials a:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 3px;
+.portrait-frame:hover::before {
+    transform: translate(-4px, -4px);
 }
 
-/* Hero keyframe animations */
-@keyframes pulseDot {
-    0%, 100% {
-        box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.55);
+.hero-photo {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: center 20%;
+    border: 1px solid var(--rule-strong);
+    border-radius: var(--radius-sharp);
+    background-color: var(--bg-alt);
+}
+
+.portrait-caption {
+    margin-top: 1.55rem;
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-align: right;
+}
+
+/* --------------------------------------------------------------------------
+   7. Technical Skills (Open Three-Column Hairline Ledger)
+   -------------------------------------------------------------------------- */
+.skills-ledger {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-top: 1px solid var(--rule-strong);
+    border-bottom: 1px solid var(--rule);
+}
+
+.skill-column {
+    padding: 2rem 2rem 2.25rem;
+    border-right: 1px solid var(--rule);
+}
+
+.skill-column:first-child {
+    padding-left: 0;
+}
+
+.skill-column:last-child {
+    padding-right: 0;
+    border-right: none;
+}
+
+.skill-column h3 {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    margin-bottom: 1.4rem;
+}
+
+.skill-list {
+    list-style: none;
+}
+
+.skill-list li {
+    padding: 0.72rem 0;
+    font-family: var(--font-body);
+    font-size: 1.08rem;
+    font-weight: 500;
+    line-height: 1.4;
+    color: var(--text);
+    border-bottom: 1px solid var(--rule);
+    transition: padding-left var(--ease), color var(--ease);
+}
+
+.skill-list li:last-child {
+    border-bottom: none;
+}
+
+.skill-list li:hover {
+    padding-left: 0.5rem;
+    color: var(--accent);
+}
+
+/* --------------------------------------------------------------------------
+   8. Education (Full-Width Tonal Band + Minimal Table)
+   -------------------------------------------------------------------------- */
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    border-top: 1px solid var(--rule-strong);
+    border-bottom: 1px solid var(--rule);
+}
+
+th,
+td {
+    padding: 1.4rem 1.5rem 1.4rem 0;
+    vertical-align: top;
+    border-bottom: 1px solid var(--rule);
+}
+
+th:last-child,
+td:last-child {
+    padding-right: 0;
+}
+
+th {
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    white-space: nowrap;
+}
+
+td {
+    font-family: var(--font-body);
+    font-size: 1.08rem;
+    font-weight: 500;
+    line-height: 1.5;
+    color: var(--text);
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+tbody tr {
+    transition: background-color var(--ease);
+}
+
+tbody tr:hover {
+    background-color: var(--accent-soft);
+}
+
+/* --------------------------------------------------------------------------
+   9. Projects (Numbered Editorial Showcase — Works with Untouched main.js)
+   -------------------------------------------------------------------------- */
+.projects {
+    counter-reset: project-counter;
+    border-top: 1px solid var(--rule-strong);
+}
+
+.card {
+    counter-increment: project-counter;
+    position: relative;
+    display: grid;
+    grid-template-columns: 76px minmax(0, 1.55fr) auto;
+    grid-template-areas:
+        "num title action"
+        "num desc  action"
+        "num tech  action";
+    column-gap: 2.25rem;
+    row-gap: 0.45rem;
+    align-items: center;
+    padding: 2.4rem 1rem;
+    border-bottom: 1px solid var(--rule);
+    transition: background-color var(--ease);
+}
+
+.card::before {
+    grid-area: num;
+    content: "0" counter(project-counter);
+    align-self: start;
+    font-family: var(--font-mono);
+    font-size: 1.6rem;
+    font-weight: 500;
+    font-style: normal;
+    line-height: 1.25;
+    color: var(--muted);
+    padding-top: 0.25rem;
+}
+
+.card:hover {
+    background-color: var(--accent-soft);
+}
+
+.card h3 {
+    grid-area: title;
+    font-family: var(--font-heading);
+    font-size: clamp(1.45rem, 2.4vw, 1.9rem);
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    text-transform: none;
+    line-height: 1.2;
+    color: var(--text);
+}
+
+.card p {
+    grid-area: desc;
+    font-family: var(--font-body);
+    font-size: 0.98rem;
+    line-height: 1.68;
+    color: var(--text);
+    max-width: 58ch;
+    margin-top: 0.25rem;
+}
+
+.card small {
+    grid-area: tech;
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+    margin-top: 0.5rem;
+}
+
+/* Hide legacy <br> injected by main.js so CSS Grid controls layout cleanly */
+.card br {
+    display: none;
+}
+
+.card a {
+    grid-area: action;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.78rem 1.4rem;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: var(--text);
+    border: 1px solid var(--text);
+    border-radius: var(--radius-sharp);
+    transition: background-color var(--ease),
+        border-color var(--ease),
+        color var(--ease);
+}
+
+.card a::after {
+    content: "\2192";
+    transition: transform var(--ease);
+}
+
+.card a:hover {
+    background-color: var(--accent);
+    border-color: var(--accent);
+    color: var(--bg);
+}
+
+.card a:hover::after {
+    transform: translateX(4px);
+}
+
+/* --------------------------------------------------------------------------
+   10. Contact (Asymmetric Two-Column Minimal Bottom-Border Form)
+   -------------------------------------------------------------------------- */
+#contact {
+    border-bottom: none;
+}
+
+.contact-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    gap: 4.5rem;
+    align-items: start;
+}
+
+.contact-intro .section-header {
+    margin-bottom: 1.25rem;
+}
+
+.contact-note {
+    font-family: var(--font-body);
+    font-size: 1rem;
+    line-height: 1.75;
+    color: var(--muted);
+    max-width: 38ch;
+}
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    padding-top: 0.5rem;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.contact-form label {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--text);
+    background-color: transparent;
+    border: none;
+    border-bottom: 1px solid var(--rule-strong);
+    border-radius: 0;
+    padding: 0.7rem 0;
+    transition: border-color var(--ease), background-color var(--ease);
+}
+
+.contact-form input::placeholder,
+.contact-form textarea::placeholder {
+    color: var(--text-placeholder);
+}
+
+.contact-form textarea {
+    min-height: 118px;
+    resize: vertical;
+}
+
+.contact-form input:hover,
+.contact-form textarea:hover {
+    border-bottom-color: var(--text);
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    outline: none;
+    border-bottom-width: 2px;
+    border-bottom-color: var(--accent);
+}
+
+/* Validation state strictly within the palette */
+.contact-form input:user-invalid,
+.contact-form textarea:user-invalid {
+    border-bottom: 2px dashed var(--accent);
+    background-color: var(--accent-soft);
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+}
+
+.contact-form .btn {
+    align-self: flex-start;
+    margin-top: 0.5rem;
+}
+
+/* --------------------------------------------------------------------------
+   11. Footer
+   -------------------------------------------------------------------------- */
+.site-footer {
+    border-top: 1px solid var(--rule);
+    border-bottom: none;
+    padding: 2.75rem 0;
+}
+
+.footer-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-lg);
+}
+
+.footer-wordmark {
+    font-family: var(--font-heading);
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 0.2rem;
+}
+
+.footer-attribution {
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+}
+
+.footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.footer-links a {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text);
+    border-bottom: 1px solid transparent;
+    padding-bottom: 2px;
+    transition: border-color var(--ease), color var(--ease);
+}
+
+.footer-links a:hover {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+}
+
+/* --------------------------------------------------------------------------
+   12. Subtle Keyframe Animations
+   -------------------------------------------------------------------------- */
+@keyframes editorialReveal {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
     }
-    50% {
-        box-shadow: 0 0 0 6px rgba(34, 197, 94, 0);
+    to {
+        opacity: 1;
+        transform: translateY(0);
     }
 }
 
@@ -504,525 +912,20 @@ p {
     }
 }
 
-/* Hero responsive adjustments */
-@media (max-width: 900px) {
-    .hero {
-        padding: 4.5rem 0 3.5rem;
+@keyframes statusPulse {
+    0%, 100% {
+        box-shadow: 0 0 0 0 var(--accent-glow);
     }
-
-    .hero-inner {
-        gap: var(--space-xl);
-    }
-
-    .hero-photo {
-        width: 160px;
-        height: 160px;
-    }
-}
-
-@media (max-width: 768px) {
-    .hero {
-        padding: 3.75rem 0 3rem;
-    }
-
-    .hero-inner {
-        flex-direction: column;
-        text-align: center;
-        gap: var(--space-lg);
-        padding: 0;
-    }
-
-    .hero-content {
-        align-items: center;
-    }
-
-    .hero h1 {
-        font-size: clamp(1.42rem, 5.6vw, 2.4rem);
-    }
-
-    .hero-actions,
-    .hero-socials {
-        justify-content: center;
-    }
-}
-
-@media (max-width: 480px) {
-    .hero-photo {
-        width: 140px;
-        height: 140px;
-    }
-
-    .hero-description {
-        font-size: 0.98rem;
-    }
-
-    .hero-actions {
-        width: 100%;
-        flex-direction: column;
-        align-items: stretch;
-    }
-
-    .hero-btn {
-        width: 100%;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .hero-photo,
-    .hero-badge,
-    .hero h1,
-    .hero-subtitle,
-    .hero-description,
-    .hero-actions,
-    .hero-socials,
-    .status-dot,
-    .typing-cursor {
-        animation: none;
-    }
-
-    .typing-cursor {
-        display: none;
+    50% {
+        box-shadow: 0 0 0 7px rgba(232, 200, 114, 0);
     }
 }
 
 /* --------------------------------------------------------------------------
-   6. Technical Skills Section (CSS Grid + Pill Tags)
+   13. Learning Journal Pages & Listing (Unified Palette & Typography)
    -------------------------------------------------------------------------- */
-.skills-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
-    gap: var(--space-lg);
-}
-
-.skill-card {
-    background-color: var(--bg-surface);
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-lg);
-    padding: var(--space-lg);
-    box-shadow: var(--shadow-sm);
-    transition: transform var(--transition-base),
-        border-color var(--transition-base),
-        background-color var(--transition-base);
-}
-
-.skill-card:hover {
-    transform: translateY(-3px);
-    border-color: var(--border-accent);
-    background-color: var(--bg-surface-hover);
-}
-
-.skill-card h3 {
-    font-size: 1rem;
-    font-weight: 600;
-    color: var(--text-primary);
-    padding-bottom: var(--space-sm);
-    margin-bottom: var(--space-md);
-    border-bottom: 1px solid var(--border-subtle);
-}
-
-.skill-list {
-    list-style: none;
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-xs);
-}
-
-.skill-list li {
-    font-family: var(--font-mono);
-    font-size: 0.84rem;
-    color: var(--text-primary);
-    background-color: var(--bg-surface-alt);
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-sm);
-    padding: 0.38rem 0.72rem;
-    transition: border-color var(--transition-fast),
-        color var(--transition-fast),
-        background-color var(--transition-fast);
-}
-
-.skill-list li:hover {
-    border-color: var(--border-accent);
-    color: var(--accent-hover);
-    background-color: var(--accent-soft);
-}
-
-/* --------------------------------------------------------------------------
-   7. Education Section (Responsive Table)
-   -------------------------------------------------------------------------- */
-.table-wrapper {
-    width: 100%;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-    background-color: var(--bg-surface);
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-lg);
-    box-shadow: var(--shadow-sm);
-}
-
-table {
-    width: 100%;
-    border-collapse: collapse;
-    text-align: left;
-}
-
-thead {
-    background-color: var(--bg-surface-alt);
-}
-
-th,
-td {
-    padding: 1.05rem 1.35rem;
-    border-bottom: 1px solid var(--border-subtle);
-    vertical-align: top;
-}
-
-th {
-    font-family: var(--font-mono);
-    font-size: 0.8rem;
-    font-weight: 600;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--text-muted);
-    white-space: nowrap;
-}
-
-td {
-    font-size: 0.96rem;
-    color: var(--text-primary);
-}
-
-tbody tr {
-    transition: background-color var(--transition-fast);
-}
-
-tbody tr:hover {
-    background-color: var(--bg-surface-hover);
-}
-
-tbody tr:last-child td {
+.journal-main {
     border-bottom: none;
-}
-
-/* --------------------------------------------------------------------------
-   8. Projects Section (CSS Grid + Flex Column Cards)
-   -------------------------------------------------------------------------- */
-.projects {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
-    gap: var(--space-lg);
-}
-
-.card {
-    display: flex;
-    flex-direction: column;
-    height: 100%;
-    background-color: var(--bg-surface);
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-lg);
-    padding: var(--space-xl);
-    box-shadow: var(--shadow-sm);
-    transition: transform var(--transition-base),
-        border-color var(--transition-base),
-        background-color var(--transition-base),
-        box-shadow var(--transition-base);
-}
-
-.card:hover {
-    transform: translateY(-4px);
-    border-color: var(--border-accent);
-    background-color: var(--bg-surface-hover);
-    box-shadow: var(--shadow-md);
-}
-
-.card h3 {
-    font-size: 1.2rem;
-    color: var(--text-primary);
-    margin-bottom: var(--space-sm);
-}
-
-.card p {
-    font-size: 0.96rem;
-    line-height: 1.65;
-    color: var(--text-secondary);
-    flex-grow: 1;
-}
-
-.card small {
-    display: block;
-    margin-top: var(--space-lg);
-    padding-top: var(--space-md);
-    border-top: 1px solid var(--border-subtle);
-    font-family: var(--font-mono);
-    font-size: 0.8rem;
-    line-height: 1.5;
-    color: var(--accent);
-}
-
-/* Hide the legacy <br> injected by main.js so Flexbox spacing controls alignment */
-.card br {
-    display: none;
-}
-
-.card a {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    align-self: flex-start;
-    margin-top: var(--space-md);
-    padding: 0.55rem 1.05rem;
-    font-size: 0.9rem;
-    font-weight: 500;
-    color: var(--accent);
-    background-color: var(--accent-soft);
-    border: 1px solid var(--border-accent);
-    border-radius: var(--radius-sm);
-    transition: background-color var(--transition-fast),
-        color var(--transition-fast),
-        border-color var(--transition-fast),
-        transform var(--transition-fast);
-}
-
-.card a::after {
-    content: "\2192";
-    transition: transform var(--transition-fast);
-}
-
-.card a:hover {
-    background-color: var(--accent-solid);
-    border-color: var(--accent-solid);
-    color: var(--text-primary);
-}
-
-.card a:hover::after {
-    transform: translateX(3px);
-}
-
-/* --------------------------------------------------------------------------
-   9. Contact Form Section
-   -------------------------------------------------------------------------- */
-.contact-form {
-    max-width: 620px;
-    background-color: var(--bg-surface);
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-lg);
-    padding: var(--space-xl);
-    box-shadow: var(--shadow-sm);
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-lg);
-}
-
-.form-group {
-    display: flex;
-    flex-direction: column;
-    gap: 0.45rem;
-}
-
-.contact-form label {
-    font-size: 0.9rem;
-    font-weight: 500;
-    color: var(--text-primary);
-}
-
-.contact-form input,
-.contact-form textarea {
-    width: 100%;
-    font-family: inherit;
-    font-size: 0.96rem;
-    line-height: 1.5;
-    color: var(--text-primary);
-    background-color: var(--bg-surface-alt);
-    border: 1px solid var(--border-strong);
-    border-radius: var(--radius-sm);
-    padding: 0.75rem 0.95rem;
-    transition: border-color var(--transition-fast),
-        box-shadow var(--transition-fast),
-        background-color var(--transition-fast);
-}
-
-.contact-form textarea {
-    min-height: 130px;
-    resize: vertical;
-}
-
-.contact-form input:hover,
-.contact-form textarea:hover {
-    border-color: var(--text-muted);
-}
-
-.contact-form input:focus,
-.contact-form textarea:focus {
-    outline: none;
-    border-color: var(--accent);
-    box-shadow: 0 0 0 3px var(--accent-soft);
-}
-
-/* Highlight invalid fields only after user interaction */
-.contact-form input:user-invalid,
-.contact-form textarea:user-invalid {
-    border-color: var(--error);
-    box-shadow: 0 0 0 3px var(--error-soft);
-}
-
-.btn-primary {
-    align-self: flex-start;
-    font-family: inherit;
-    font-size: 0.95rem;
-    font-weight: 600;
-    color: var(--text-primary);
-    background-color: var(--accent-solid);
-    border: 1px solid transparent;
-    border-radius: var(--radius-sm);
-    padding: 0.78rem 1.6rem;
-    cursor: pointer;
-    transition: background-color var(--transition-fast),
-        transform var(--transition-fast),
-        box-shadow var(--transition-fast);
-}
-
-.btn-primary:hover {
-    background-color: var(--accent-solid-hover);
-    transform: translateY(-2px);
-    box-shadow: 0 6px 18px rgba(37, 99, 235, 0.28);
-}
-
-.btn-primary:active {
-    transform: translateY(0);
-}
-
-/* --------------------------------------------------------------------------
-   10. Footer
-   -------------------------------------------------------------------------- */
-.site-footer {
-    border-top: 1px solid var(--border-subtle);
-    background-color: var(--bg-surface-alt);
-    text-align: center;
-    padding: var(--space-xl) var(--space-lg);
-}
-
-.site-footer p {
-    font-size: 0.9rem;
-    color: var(--text-muted);
-}
-
-/* --------------------------------------------------------------------------
-   11. Subtle Animations
-   -------------------------------------------------------------------------- */
-@keyframes fadeUp {
-    from {
-        opacity: 0;
-        transform: translateY(14px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-/* --------------------------------------------------------------------------
-   12. Responsive Media Queries
-   -------------------------------------------------------------------------- */
-
-/* Tablets & small laptops (<= 900px) */
-@media (max-width: 900px) {
-    section {
-        padding: 3.5rem 0;
-    }
-}
-
-/* Small tablets & large phones (<= 768px) */
-@media (max-width: 768px) {
-    .contact-form {
-        max-width: 100%;
-    }
-}
-
-/* Mobile phones (<= 640px) */
-@media (max-width: 640px) {
-    .container {
-        padding: 0 var(--space-md);
-    }
-
-    .navbar {
-        flex-direction: column;
-        gap: var(--space-sm);
-        padding: 0.9rem var(--space-md);
-    }
-
-    .nav-links {
-        justify-content: center;
-        gap: var(--space-xs) var(--space-md);
-    }
-
-    .nav-links a {
-        font-size: 0.9rem;
-    }
-
-    section {
-        padding: var(--space-2xl) 0;
-        scroll-margin-top: 6.5rem;
-    }
-
-    /* Keeps table columns legible via horizontal scroll inside .table-wrapper */
-    table {
-        min-width: 520px;
-    }
-
-    th,
-    td {
-        padding: 0.85rem 1rem;
-    }
-
-    .card,
-    .skill-card,
-    .contact-form {
-        padding: var(--space-lg);
-    }
-
-    .btn-primary {
-        width: 100%;
-        text-align: center;
-    }
-}
-
-/* Compact mobile phones (<= 400px) */
-@media (max-width: 400px) {
-    .nav-links {
-        gap: var(--space-xs) var(--space-sm);
-    }
-
-    .nav-links a {
-        font-size: 0.85rem;
-    }
-
-    .card a {
-        width: 100%;
-        justify-content: center;
-    }
-}
-
-/* --------------------------------------------------------------------------
-   13. Reduced Motion Accessibility Preference
-   -------------------------------------------------------------------------- */
-@media (prefers-reduced-motion: reduce) {
-    html {
-        scroll-behavior: auto;
-    }
-
-    *,
-    *::before,
-    *::after {
-        animation-duration: 0.01ms;
-        animation-iteration-count: 1;
-        transition-duration: 0.01ms;
-    }
-}
-
-/* --------------------------------------------------------------------------
-   14. Learning Journal Pages & Listing Styles
-   Reuses existing portfolio custom properties without altering homepage styles.
-   -------------------------------------------------------------------------- */
-.journal-container {
     padding-top: var(--space-2xl);
     padding-bottom: var(--space-3xl);
 }
@@ -1030,75 +933,76 @@ tbody tr:last-child td {
 .journal-back {
     display: inline-flex;
     align-items: center;
-    gap: 0.35rem;
-    font-size: 0.92rem;
-    font-weight: 500;
-    color: var(--text-secondary);
+    gap: 0.4rem;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
     margin-bottom: var(--space-lg);
-    transition: color var(--transition-fast), transform var(--transition-fast);
+    transition: color var(--ease), transform var(--ease);
 }
 
 .journal-back:hover {
     color: var(--accent);
-    transform: translateX(-2px);
+    transform: translateX(-3px);
 }
 
-/* Active nav indicator on the Journal index */
-.nav-links a[aria-current="page"] {
-    color: var(--text-primary);
-}
-
-.nav-links a[aria-current="page"]::after {
-    transform: scaleX(1);
-}
-
-/* Listing page header & grid */
 .journal-listing-section {
-    padding: var(--space-md) 0 0;
-    border-bottom: none;
+    padding: 0;
 }
 
 .journal-listing-header {
-    max-width: 68ch;
+    width: 100%;
     margin-bottom: var(--space-2xl);
+    padding-bottom: var(--space-xl);
+    border-bottom: 1px solid var(--rule-strong);
 }
 
 .journal-listing-header h1 {
-    margin-bottom: var(--space-sm);
+    font-size: clamp(2.4rem, 4.8vw, 3.6rem);
+    color: var(--text);
+    margin-bottom: var(--space-md);
 }
 
 .journal-intro {
+    max-width: 68ch;
+    font-family: var(--font-body);
     font-size: 1.04rem;
     line-height: 1.75;
-    color: var(--text-secondary);
+    color: var(--text);
+}
+
+.journal-intro a {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.journal-intro a:hover {
+    color: var(--text);
 }
 
 .journal-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
-    gap: var(--space-lg);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
+    gap: 0;
+    border-left: 1px solid var(--rule);
 }
 
 .journal-card {
     display: flex;
     flex-direction: column;
     height: 100%;
-    background-color: var(--bg-surface);
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-lg);
-    padding: var(--space-xl);
-    box-shadow: var(--shadow-sm);
-    transition: transform var(--transition-base),
-        border-color var(--transition-base),
-        background-color var(--transition-base),
-        box-shadow var(--transition-base);
+    padding: 2rem;
+    background-color: var(--bg);
+    border-right: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    transition: background-color var(--ease);
 }
 
 .journal-card:hover {
-    transform: translateY(-4px);
-    border-color: var(--border-accent);
-    background-color: var(--bg-surface-hover);
-    box-shadow: var(--shadow-md);
+    background-color: var(--accent-soft);
 }
 
 .journal-meta-row {
@@ -1112,35 +1016,32 @@ tbody tr:last-child td {
 
 .journal-exp-badge {
     font-family: var(--font-mono);
-    font-size: 0.78rem;
-    font-weight: 600;
-    letter-spacing: 0.03em;
-    color: var(--accent);
-    background-color: var(--accent-soft);
-    border: 1px solid var(--border-accent);
-    border-radius: var(--radius-full);
-    padding: 0.25rem 0.75rem;
+    font-size: 0.74rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--bg);
+    background-color: var(--accent);
+    padding: 0.28rem 0.65rem;
+    border-radius: var(--radius-sharp);
 }
 
 .journal-date {
     font-family: var(--font-mono);
-    font-size: 0.82rem;
-    color: var(--text-muted);
+    font-size: 0.78rem;
+    color: var(--muted);
 }
 
 .journal-card h2 {
-    font-size: 1.22rem;
-    line-height: 1.35;
+    font-family: var(--font-heading);
+    font-size: 1.48rem;
+    font-weight: 600;
+    line-height: 1.25;
     margin-bottom: var(--space-sm);
-    padding-bottom: 0;
-}
-
-.journal-card h2::after {
-    display: none;
 }
 
 .journal-card h2 a {
-    color: var(--text-primary);
+    color: var(--text);
 }
 
 .journal-card h2 a:hover {
@@ -1148,9 +1049,10 @@ tbody tr:last-child td {
 }
 
 .journal-card-desc {
-    font-size: 0.95rem;
-    line-height: 1.65;
-    color: var(--text-secondary);
+    font-family: var(--font-body);
+    font-size: 0.96rem;
+    line-height: 1.68;
+    color: var(--text);
     margin-bottom: var(--space-md);
     flex-grow: 1;
 }
@@ -1159,80 +1061,79 @@ tbody tr:last-child td {
     list-style: none;
     display: flex;
     flex-wrap: wrap;
-    gap: 0.4rem;
+    gap: 0.45rem 0.75rem;
     margin-bottom: var(--space-lg);
 }
 
 .journal-tags li {
     font-family: var(--font-mono);
-    font-size: 0.76rem;
-    color: var(--text-secondary);
-    background-color: var(--bg-surface-alt);
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-sm);
-    padding: 0.22rem 0.55rem;
+    font-size: 0.73rem;
+    color: var(--muted);
+}
+
+.journal-tags li::before {
+    content: "#";
+    opacity: 0.7;
 }
 
 .journal-card-actions {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
+    justify-content: space-between;
     gap: var(--space-sm) var(--space-md);
     padding-top: var(--space-md);
-    border-top: 1px solid var(--border-subtle);
+    border-top: 1px solid var(--rule);
 }
 
 .journal-read-more {
     display: inline-flex;
     align-items: center;
-    padding: 0.52rem 1rem;
-    font-size: 0.88rem;
-    font-weight: 600;
-    color: var(--text-primary);
-    background-color: var(--accent-solid);
-    border-radius: var(--radius-sm);
-    transition: background-color var(--transition-fast),
-        transform var(--transition-fast);
+    padding: 0.62rem 1.15rem;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--bg);
+    background-color: var(--accent);
+    border-radius: var(--radius-sharp);
+    transition: background-color var(--ease), transform var(--ease);
 }
 
 .journal-read-more:hover {
-    color: var(--text-primary);
-    background-color: var(--accent-solid-hover);
+    color: var(--bg);
+    background-color: var(--accent-hover);
     transform: translateY(-2px);
 }
 
 .journal-commit-link {
     font-family: var(--font-mono);
-    font-size: 0.82rem;
-    font-weight: 500;
+    font-size: 0.78rem;
     color: var(--accent);
     text-decoration: underline;
     text-underline-offset: 3px;
 }
 
 .journal-commit-link:hover {
-    color: var(--accent-hover);
+    color: var(--text);
 }
 
-/* Individual journal entry reading layout */
+/* Individual Journal Experiment Article */
 .journal-article {
-    max-width: 78ch;
+    max-width: 72ch;
     margin: 0 auto;
-    background-color: var(--bg-surface);
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-lg);
-    padding: var(--space-2xl);
-    box-shadow: var(--shadow-sm);
 }
 
 .journal-header {
-    padding-bottom: var(--space-lg);
+    padding-bottom: var(--space-xl);
     margin-bottom: var(--space-xl);
-    border-bottom: 1px solid var(--border-subtle);
+    border-bottom: 1px solid var(--rule-strong);
 }
 
 .journal-header h1 {
-    font-size: clamp(1.75rem, 3.4vw, 2.35rem);
+    font-size: clamp(2rem, 3.8vw, 2.9rem);
+    color: var(--text);
     margin-bottom: var(--space-md);
 }
 
@@ -1244,95 +1145,100 @@ tbody tr:last-child td {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 0.35rem;
+    gap: 0.4rem;
 }
 
 .journal-commit-note {
-    font-size: 0.85rem;
-    line-height: 1.55;
-    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    line-height: 1.6;
+    color: var(--muted);
 }
 
-/* Rendered Markdown prose inside .journal-body */
 .journal-body h2 {
-    font-size: 1.32rem;
-    margin-top: var(--space-xl);
-    margin-bottom: var(--space-sm);
+    font-family: var(--font-heading);
+    font-size: 1.65rem;
+    font-weight: 600;
+    margin-top: 2.6rem;
+    margin-bottom: var(--space-md);
     padding-bottom: 0.45rem;
-    border-bottom: 1px solid var(--border-subtle);
-    color: var(--text-primary);
+    border-bottom: 1px solid var(--rule);
+    color: var(--text);
 }
 
 .journal-body h2:first-child {
     margin-top: 0;
 }
 
-.journal-body h2::after {
-    display: none;
-}
-
 .journal-body p {
-    color: #cbd5e1;
+    font-family: var(--font-body);
+    color: var(--text);
     margin-bottom: var(--space-md);
+    line-height: 1.78;
 }
 
 .journal-body ul,
 .journal-body ol {
     margin: 0 0 var(--space-md) 1.35rem;
-    color: #cbd5e1;
+    color: var(--text);
 }
 
 .journal-body ul ul {
-    margin-top: 0.4rem;
+    margin-top: 0.35rem;
     margin-bottom: 0.25rem;
 }
 
 .journal-body li {
-    margin-bottom: 0.45rem;
-    line-height: 1.7;
+    margin-bottom: 0.55rem;
+    line-height: 1.74;
 }
 
 .journal-body strong {
-    color: var(--text-primary);
+    font-weight: 500;
+    color: var(--text);
 }
 
 .journal-body code {
     font-family: var(--font-mono);
-    font-size: 0.88em;
-    color: var(--accent-hover);
-    background-color: var(--bg-surface-alt);
-    border: 1px solid var(--border-subtle);
-    border-radius: 4px;
-    padding: 0.1rem 0.35rem;
+    font-size: 0.86em;
+    color: var(--accent);
+    background-color: var(--bg-alt);
+    padding: 0.12rem 0.35rem;
+    border-radius: var(--radius-sharp);
 }
 
 .journal-body pre {
     overflow-x: auto;
-    background-color: var(--bg-surface-alt);
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-sm);
-    padding: var(--space-md);
+    background-color: var(--bg-alt);
+    border: 1px solid var(--rule);
+    color: var(--text);
+    padding: 1.25rem 1.4rem;
     margin: var(--space-md) 0 var(--space-lg);
+    border-radius: var(--radius-sharp);
 }
 
 .journal-body pre code {
-    border: none;
     background: none;
+    color: var(--text);
     padding: 0;
-    color: var(--text-primary);
     font-size: 0.86rem;
-    line-height: 1.6;
+    line-height: 1.65;
 }
 
 .journal-body a {
+    color: var(--accent);
     text-decoration: underline;
     text-underline-offset: 3px;
+}
+
+.journal-body a:hover {
+    color: var(--text);
 }
 
 .journal-entry-footer {
     margin-top: var(--space-2xl);
     padding-top: var(--space-lg);
-    border-top: 1px solid var(--border-subtle);
+    border-top: 1px solid var(--rule-strong);
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -1344,10 +1250,190 @@ tbody tr:last-child td {
     margin-bottom: 0;
 }
 
-@media (max-width: 640px) {
-    .journal-article,
+/* --------------------------------------------------------------------------
+   14. Responsive Media Queries (1024px, 768px, 640px, 480px)
+   -------------------------------------------------------------------------- */
+
+/* Laptop (<= 1024px) */
+@media (max-width: 1024px) {
+    .section-inner {
+        padding: 0 var(--space-lg);
+    }
+
+    .navbar {
+        padding: 1rem var(--space-lg);
+    }
+
+    .hero-grid {
+        gap: 3rem;
+        grid-template-columns: minmax(0, 1.25fr) minmax(240px, 0.85fr);
+    }
+
+    .skill-column {
+        padding: 1.75rem 1.4rem;
+    }
+
+    .contact-layout {
+        gap: 3rem;
+    }
+}
+
+/* Tablet (<= 768px) */
+@media (max-width: 768px) {
+    .band {
+        padding: 4rem 0;
+    }
+
+    .hero {
+        padding: 3.5rem 0 4rem;
+    }
+
+    .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 2.75rem;
+    }
+
+    .hero-portrait {
+        order: -1;
+        justify-self: start;
+        max-width: 280px;
+    }
+
+    .portrait-caption {
+        text-align: left;
+    }
+
+    .skills-ledger {
+        grid-template-columns: 1fr;
+    }
+
+    .skill-column,
+    .skill-column:first-child,
+    .skill-column:last-child {
+        padding: 1.75rem 0;
+        border-right: none;
+        border-bottom: 1px solid var(--rule);
+    }
+
+    .skill-column:last-child {
+        border-bottom: none;
+    }
+
+    .card {
+        grid-template-columns: 54px minmax(0, 1fr);
+        grid-template-areas:
+            "num title"
+            "num desc"
+            "num tech"
+            "num action";
+        column-gap: 1.25rem;
+        padding: 2rem 0.5rem;
+    }
+
+    .card a {
+        justify-self: start;
+        margin-top: 0.9rem;
+    }
+
+    .contact-layout {
+        grid-template-columns: 1fr;
+        gap: 2.25rem;
+    }
+
+    .journal-grid {
+        border-left: none;
+    }
+
     .journal-card {
-        padding: var(--space-lg);
+        padding: 1.75rem 0;
+        border-right: none;
+    }
+}
+
+/* Mobile (<= 640px) */
+@media (max-width: 640px) {
+    .navbar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.7rem;
+        padding: 0.95rem var(--space-md);
+    }
+
+    .nav-links {
+        gap: 0.45rem 0.9rem;
+    }
+
+    .nav-links a {
+        font-size: 0.72rem;
+    }
+
+    .section-inner {
+        padding: 0 var(--space-md);
+    }
+
+    .band {
+        padding: 3.5rem 0;
+        scroll-margin-top: 6rem;
+    }
+
+    table {
+        min-width: 500px;
+    }
+
+    td {
+        font-size: 1rem;
+    }
+
+    .footer-inner {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+/* Narrow Mobile (<= 480px) */
+@media (max-width: 480px) {
+    .hero h1 {
+        font-size: clamp(2.15rem, 9vw, 2.75rem);
+    }
+
+    .hero-portrait {
+        max-width: 240px;
+    }
+
+    .portrait-frame::before {
+        inset: 10px -10px -10px 10px;
+    }
+
+    .hero-actions {
+        width: 100%;
+        flex-direction: column;
+    }
+
+    .hero-actions .btn,
+    .contact-form .btn {
+        width: 100%;
+    }
+
+    .card {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "num"
+            "title"
+            "desc"
+            "tech"
+            "action";
+        gap: 0.5rem;
+        padding: 1.85rem 0;
+    }
+
+    .card::before {
+        font-size: 1.35rem;
+        margin-bottom: 0.25rem;
+    }
+
+    .card a {
+        width: 100%;
+        justify-content: center;
     }
 
     .journal-card-actions {
@@ -1358,5 +1444,31 @@ tbody tr:last-child td {
     .journal-read-more {
         width: 100%;
         justify-content: center;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   15. Reduced Motion Accessibility Preference
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms;
+        animation-iteration-count: 1;
+        transition-duration: 0.01ms;
+    }
+
+    .status-dot {
+        animation: none;
+        box-shadow: none;
+    }
+
+    .typing-cursor {
+        display: none;
     }
 }

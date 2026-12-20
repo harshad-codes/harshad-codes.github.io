@@ -4,13 +4,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{ page.title }} | Harshadraam D</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ '/css/style.css' | relative_url }}">
 </head>
 <body>
 
     <header class="site-header">
         <nav class="navbar" aria-label="Primary navigation">
-            <a href="{{ '/' | relative_url }}" class="nav-brand">Harshad</a>
+            <a href="{{ '/' | relative_url }}" class="nav-brand">Harshadraam D</a>
             <div class="nav-links">
                 <a href="{{ '/#about' | relative_url }}">About</a>
                 <a href="{{ '/#skills' | relative_url }}">Skills</a>
@@ -21,61 +24,74 @@
         </nav>
     </header>
 
-    <main class="container journal-container">
-        {% if page.experiment %}
-        <article class="journal-article">
-            <a href="{{ '/journal/' | relative_url }}" class="journal-back">&larr; Back to Learning Journal</a>
+    <main class="band band-bone journal-main">
+        <div class="section-inner">
+            {% if page.experiment %}
+            <article class="journal-article">
+                <a href="{{ '/journal/' | relative_url }}" class="journal-back">&larr; Back to Learning Journal</a>
 
-            <header class="journal-header">
-                <div class="journal-meta-row">
-                    <span class="journal-exp-badge">Experiment {{ page.experiment }}</span>
-                    <time class="journal-date" datetime="{{ page.date | date: '%Y-%m-%d' }}">
-                        Completed: {{ page.date | date: "%d %B %Y" }}
-                    </time>
+                <header class="journal-header">
+                    <div class="journal-meta-row">
+                        <span class="journal-exp-badge">Experiment {{ page.experiment }}</span>
+                        <time class="journal-date" datetime="{{ page.date | date: '%Y-%m-%d' }}">
+                            Completed: {{ page.date | date: "%d %B %Y" }}
+                        </time>
+                    </div>
+
+                    <h1>{{ page.title }}</h1>
+
+                    {% if page.tags and page.tags.size > 0 %}
+                    <ul class="journal-tags" aria-label="Tags">
+                        {% for tag in page.tags %}
+                        <li>{{ tag }}</li>
+                        {% endfor %}
+                    </ul>
+                    {% endif %}
+
+                    {% if page.commit_url %}
+                    <div class="journal-commit-row">
+                        <a href="{{ page.commit_url }}" class="journal-commit-link" target="_blank" rel="noopener noreferrer">
+                            View Original Commit &rarr;
+                        </a>
+                        {% if page.commit_note %}
+                        <p class="journal-commit-note">{{ page.commit_note }}</p>
+                        {% endif %}
+                    </div>
+                    {% endif %}
+                </header>
+
+                <div class="journal-body">
+                    {{ content }}
                 </div>
 
-                <h1>{{ page.title }}</h1>
-
-                {% if page.tags and page.tags.size > 0 %}
-                <ul class="journal-tags" aria-label="Tags">
-                    {% for tag in page.tags %}
-                    <li>{{ tag }}</li>
-                    {% endfor %}
-                </ul>
-                {% endif %}
-
-                {% if page.commit_url %}
-                <div class="journal-commit-row">
+                <footer class="journal-entry-footer">
+                    <a href="{{ '/journal/' | relative_url }}" class="journal-back">&larr; Back to Learning Journal</a>
+                    {% if page.commit_url %}
                     <a href="{{ page.commit_url }}" class="journal-commit-link" target="_blank" rel="noopener noreferrer">
                         View Original Commit &rarr;
                     </a>
-                    {% if page.commit_note %}
-                    <p class="journal-commit-note">{{ page.commit_note }}</p>
                     {% endif %}
-                </div>
-                {% endif %}
-            </header>
-
-            <div class="journal-body">
+                </footer>
+            </article>
+            {% else %}
                 {{ content }}
-            </div>
-
-            <footer class="journal-entry-footer">
-                <a href="{{ '/journal/' | relative_url }}" class="journal-back">&larr; Back to Learning Journal</a>
-                {% if page.commit_url %}
-                <a href="{{ page.commit_url }}" class="journal-commit-link" target="_blank" rel="noopener noreferrer">
-                    View Original Commit &rarr;
-                </a>
-                {% endif %}
-            </footer>
-        </article>
-        {% else %}
-            {{ content }}
-        {% endif %}
+            {% endif %}
+        </div>
     </main>
 
-    <footer class="site-footer">
-        <p>Built with HTML, CSS, JavaScript and Jekyll on GitHub Pages.</p>
+    <footer class="site-footer band-dark">
+        <div class="section-inner footer-inner">
+            <div class="footer-brand-block">
+                <p class="footer-wordmark">Harshadraam D</p>
+                <p class="footer-attribution">Built with HTML, CSS, JavaScript and Jekyll on GitHub Pages.</p>
+            </div>
+            <div class="footer-links">
+                <a href="{{ '/' | relative_url }}">Portfolio</a>
+                <a href="https://github.com/harshad-codes" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <a href="https://www.linkedin.com/in/harshadraam-dhayalan-ab501737a" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                <a href="mailto:harshadraamdhayalan26@gmail.com">Email</a>
+            </div>
+        </div>
     </footer>
 
 </body>
