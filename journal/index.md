@@ -20,6 +20,7 @@ in the <a href="https://github.com/harshad-codes/full-stack-technologies" target
 
 ## Journal Index
 
+- [Experiment 3 - JavaScript Experiment Lab](3-JavaScript-Experiment-Lab.md) — 21 December 2026
 - [Experiment 2B - Installation Procedure](2B-Installation-Procedure.md) &mdash; 14 December 2026
 - [Experiment 2A - Frameworks of Development Tools](2A-Frameworks-of-Development-Tools.md) &mdash; 14 December 2026
 - [Experiment 1 - Full Stack Tools and Techniques](1-Full-Stack-Tools-and-Techniques.md) &mdash; 07 December 2026
