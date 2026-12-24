@@ -1,14 +1,85 @@
 [
     {
-        "title": "MUN Delegation Management System",
-        "tech": ["Java", "Spring Boot", "Thymeleaf", "H2"],
-        "link": "https://github.com/harshad-codes/MUN-Delegation-Management",
-        "desc": "A web-based system for managing MUN delegations and related activities."
+        "title": "ScholarFlow \u00b7 ALGOX 2026",
+        "badge": "Team hackathon",
+        "description": "A scholarship eligibility and application platform that checks student profiles against predefined criteria and explains why they are eligible or not.",
+        "features": [
+            "Deterministic eligibility checks with human-readable reasons",
+            "Supporting-document upload and application-status tracking",
+            "Admin review with approval, rejection, and remarks"
+        ],
+        "noteLabel": "My contribution",
+        "note": "Frontend development and backend/API integration",
+        "tech": [
+            "React",
+            "Vite",
+            "Tailwind CSS",
+            "Spring Boot",
+            "JPA",
+            "H2"
+        ],
+        "links": [
+            {
+                "label": "GitHub",
+                "url": "https://github.com/harshad-codes/ALGOX-2026"
+            }
+        ],
+        "image": null
     },
     {
         "title": "Career Compass",
-        "tech": ["React", "TypeScript", "Vite", "Tailwind CSS"],
-        "link": "https://chic-youtiao-871ad0.netlify.app/",
-        "desc": "A career guidance platform designed to help students explore career opportunities."
+        "badge": "Live prototype",
+        "description": "A frontend prototype that ranks Tamil Nadu engineering colleges using a transparent academic, career, and location-fit formula.",
+        "features": [
+            "40% academic fit, 35% career fit, and 25% location fit",
+            "Interactive Tamil Nadu college map with filters",
+            "Ranked recommendations and side-by-side college comparison"
+        ],
+        "noteLabel": "Note",
+        "note": "Built with sample/prototype data",
+        "tech": [
+            "React",
+            "TypeScript",
+            "Vite",
+            "Tailwind CSS"
+        ],
+        "links": [
+            {
+                "label": "Live Demo",
+                "url": "https://chic-youtiao-871ad0.netlify.app/"
+            },
+            {
+                "label": "GitHub",
+                "url": "https://github.com/harshad-codes/Career-Compass"
+            }
+        ],
+        "image": null
+    },
+    {
+        "title": "MUN Delegation Management System",
+        "badge": "Backend CRUD application",
+        "description": "A server-rendered web application for managing Model United Nations delegates and country information.",
+        "features": [
+            "Create, view, edit, and delete delegate records",
+            "Country-information management",
+            "Layered controller\u2013service\u2013repository architecture"
+        ],
+        "noteLabel": null,
+        "note": null,
+        "tech": [
+            "Java",
+            "Spring Boot",
+            "Spring MVC",
+            "Thymeleaf",
+            "H2",
+            "Maven"
+        ],
+        "links": [
+            {
+                "label": "GitHub",
+                "url": "https://github.com/harshad-codes/MUN-Delegation-Management"
+            }
+        ],
+        "image": null
     }
 ]
