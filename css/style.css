@@ -421,8 +421,32 @@ h3 {
     font-weight: 400;
     line-height: 1.72;
     color: var(--text);
-    max-width: 54ch;
+    max-width: 58ch;
     animation: editorialReveal 0.55s ease 0.24s both;
+}
+
+.hero-details {
+    display: flex;
+    flex-direction: column;
+    gap: 0.28rem;
+    margin-top: -0.2rem;
+    animation: editorialReveal 0.55s ease 0.27s both;
+}
+
+.hero-meta {
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    font-weight: 500;
+    line-height: 1.5;
+    color: var(--muted);
+}
+
+.hero-availability {
+    font-family: var(--font-body);
+    font-size: 0.86rem;
+    font-weight: 400;
+    line-height: 1.5;
+    color: rgba(243, 237, 224, 0.72);
 }
 
 .hero-actions {
@@ -463,9 +487,28 @@ h3 {
 }
 
 .hero .btn:focus-visible,
-.hero-socials a:focus-visible {
+.hero-socials a:focus-visible,
+.hero-email:focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 3px;
+}
+
+.hero-email {
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    font-weight: 400;
+    line-height: 1.5;
+    color: var(--muted);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    overflow-wrap: anywhere;
+    margin-top: -0.35rem;
+    transition: color var(--ease);
+    animation: editorialReveal 0.55s ease 0.4s both;
+}
+
+.hero-email:hover {
+    color: var(--accent);
 }
 
 /* Rectangular Portrait Frame with Architectural Offset Mat */
@@ -1346,16 +1389,16 @@ tbody tr:hover {
     }
 
     .hero {
-        padding: 3.5rem 0 4rem;
+        padding: 2rem 0 3rem;
     }
 
     .hero-grid {
         grid-template-columns: 1fr;
-        gap: 2.75rem;
+        gap: 2.25rem;
     }
 
     .hero-portrait {
-        order: -1;
+        order: 0;
         justify-self: start;
         max-width: 280px;
     }
@@ -1458,7 +1501,7 @@ tbody tr:hover {
     }
 
     .hero-portrait {
-        max-width: 240px;
+        max-width: 210px;
     }
 
     .portrait-frame::before {
@@ -1468,6 +1511,7 @@ tbody tr:hover {
     .hero-actions {
         width: 100%;
         flex-direction: column;
+        gap: 0.65rem;
     }
 
     .hero-actions .btn,
